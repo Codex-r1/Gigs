@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+/* Work-site olive, hi-vis lime, concrete. Lime always means "act" or "proven". */
+@theme {
+  --color-ground: #e6e9dd;
+  --color-paper: #fafbf6;
+  --color-ink: #20241a;
+  --color-olive: #4c5340;
+  --color-deep: #333a29;
+  --color-moss: #5d644f;
+  --color-line: #c6cbb8;
+  --color-lime: #d2ee3f;
+  --color-clay: #a2361d;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { color-scheme: light; scroll-padding-top: 5rem; }
+  body { @apply bg-ground text-ink font-sans antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; overflow-wrap: anywhere; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: var(--color-lime); }
+  button:not(:disabled), summary { cursor: pointer; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  /* Condensed and heavy, like a hand-painted shop sign. */
+  .sign { font-stretch: 72%; font-weight: 850; letter-spacing: -0.015em; line-height: 0.94; }
+  .title { font-stretch: 72%; font-weight: 850; letter-spacing: -0.015em; @apply text-4xl leading-[0.96] sm:text-5xl; }
+  .heading { font-stretch: 80%; @apply text-2xl font-extrabold leading-tight tracking-tight; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ink px-5 py-2 text-base font-semibold text-paper transition-colors hover:bg-olive disabled:opacity-60; }
+  .btn-lime { @apply bg-lime text-ink hover:bg-paper; }
+  .btn-line { @apply bg-transparent text-ink ring-1 ring-inset ring-ink hover:bg-ink hover:text-paper; }
+  .btn-danger { @apply bg-transparent text-clay ring-1 ring-inset ring-clay hover:bg-clay hover:text-paper; }
+  .on-dark .btn-line { @apply text-paper ring-paper hover:bg-paper hover:text-ink; }
+  .link { @apply font-semibold underline decoration-2 underline-offset-4 hover:decoration-lime; }
+  .input { @apply block min-h-11 w-full rounded-lg border border-moss bg-paper px-3.5 py-2.5 text-base text-ink placeholder:text-moss; }
+  .input[aria-invalid="true"] { @apply border-clay ring-1 ring-clay; }
+  .panel { @apply rounded-xl bg-paper p-5 sm:p-7; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One entrance: the hero cards are dealt onto the page. */
+  .deal { animation: deal 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+  @keyframes deal { from { translate: 60px 120px; rotate: 14deg; opacity: 0; } }
+  .stamp-in:checked + label { animation: press 0.18s ease-out; }
+  @keyframes press { 50% { scale: 0.92; } }
+}
